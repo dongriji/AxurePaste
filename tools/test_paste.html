@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>AxurePasteTest</title>
+<style>body{font:14px sans-serif;padding:16px}#ed{min-height:200px;border:1px dashed #888;padding:8px}#ed img{max-width:100%}</style>
+</head>
+<body>
+<h3>Chromium contenteditable paste test</h3>
+<div id="ed" contenteditable="true">在此粘贴</div>
+<pre id="log"></pre>
+<script>
+const ed = document.getElementById('ed');
+window.__result = '';
+ed.addEventListener('paste', (e) => {
+  const dt = e.clipboardData;
+  const types = Array.from(dt.types);
+  let imgs = 0, text = '';
+  try { text = dt.getData('text/plain') || ''; } catch (err) {}
+  // 不阻止默认行为，让浏览器自己处理粘贴
+  setTimeout(() => {
+    imgs = ed.querySelectorAll('img').length;
+    let info = '';
+    const img = ed.querySelector('img');
+    if (img) info = ` img[src=${img.src.slice(0, 30)} natural=${img.naturalWidth}x${img.naturalHeight}]`;
+    const r = `PASTE types=[${types.join(',')}] imgs=${imgs} text=${JSON.stringify(text.slice(0, 60))}${info}`;
+    window.__result = r;
+    document.getElementById('log').textContent = r;
+    document.title = 'RESULT| ' + r;
+  }, 500);
+});
+</script>
+</body></html>

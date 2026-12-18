@@ -1,0 +1,17 @@
+# build outputs
+bin/
+obj/
+publish/
+publish_sc/
+.vs/
+*.user
+*.suo
+
+# local test artifacts
+tools/edge_test_profile/
+tools/clipref/
+tools/clipours/
+*.log
+
+# portable self-contained backup (not tracked)
+dist/portable-net8-selfcontained/

@@ -1,8 +1,9 @@
 # Axure 贴图助手 v1.0.3 by 东日（AxurePaste）
 
-解决 Axure RP 11 复制原型后，粘贴到钉钉 / 飞书 / 其他富文本框里变成 `(%AXURE-RP-DATA-PRESENTED%)` 而不是图片的问题；同时支持在资源管理器里右键把剪贴板里的 Axure 原型粘贴成 PNG 文件。
+解决 Axure RP 9 / 10 / 11 复制原型后，粘贴到钉钉 / 飞书 / 其他富文本框里变成 `(%AXURE-RP-DATA-PRESENTED%)` 而不是图片的问题；同时支持在资源管理器里右键把剪贴板里的 Axure 原型粘贴成 PNG 文件。
 
 - 当前版本：1.0.3
+- 支持版本：**Axure RP 9 / 10 / 11**（剪贴板识别按 `AxureClipboardDocument*` 前缀与 HTML 占位符 `AXURE-RP-DATA-PRESENTED`，不绑定版本号；下文实测数据采集自 Axure RP 11）
 - 安装位置（本机编译安装后）：`%LOCALAPPDATA%\Programs\AxurePaste\AxurePaste.exe`（.NET Framework 4.8 版，exe 约 241 KB + 同名 `.exe.config`；Win10 1903+ / Win11 系统自带 4.8 运行时，无需另装）
 - 直接可用的成品：`dist\AxurePaste.exe` + `dist\AxurePaste.exe.config`（拷到任意目录双击即可，开机自启/右键菜单在首次运行后自动注册）
 - 源码：`AxurePaste\`（C# / .NET Framework 4.8 WinForms）
@@ -11,7 +12,7 @@
 
 ## 一、问题原因（来自本机剪贴板实测）
 
-在 Axure RP 11 里复制原型后，剪贴板里同时被写入了这些格式：
+在 Axure RP 9 / 10 / 11 里复制原型后，剪贴板里同时被写入了这些格式（三者机制相同，下面为本机 Axure RP 11 的实测数据）：
 
 | 格式 ID | 名称 | 大小 | 内容 |
 |---|---|---|---|

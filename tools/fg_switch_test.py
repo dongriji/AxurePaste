@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """切前台到 Axure，验证剪贴板自动变 full；再切回原窗口，验证变回 lite。"""
-import ctypes, os, subprocess, sys, time
+import ctypes, subprocess, sys, time
 from ctypes import wintypes
 
 u32 = ctypes.WinDLL('user32', use_last_error=True)
@@ -13,8 +13,7 @@ u32.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
 
 
 def fmt_state():
-    exe = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ClipCompare', 'bin', 'Release', 'net8.0-windows', 'ClipCompare.exe')
-    out = subprocess.run([exe, 'dump'], capture_output=True, text=True, encoding='utf-8', errors='replace').stdout
+    out = subprocess.run(['C:/Users/jidon/WorkBuddy/2026-12-18-20-04-46/tools/ClipCompare/bin/Release/net8.0-windows/ClipCompare.exe', 'dump'], capture_output=True, text=True, encoding='utf-8', errors='replace').stdout
     has_doc = 'AxureClipboardDocument' in out
     has_ole = 'Ole Private Data' in out
     marker = 'lite'
@@ -26,8 +25,8 @@ def fmt_state():
 
 def main():
     # 找 Axure 窗口
-    out = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq AxureRP11.exe', '/FO', 'CSV', '/NH'], capture_output=True, text=True).stdout
-    pids = [int(l.split(',')[1].strip('"')) for l in out.strip().splitlines() if 'AxureRP11' in l]
+    out = subprocess.run(['tasklist', '/FO', 'CSV', '/NH'], capture_output=True, text=True).stdout
+    pids = [int(l.split(',')[1].strip('"')) for l in out.strip().splitlines() if l.lower().startswith('"axurerp')]
     if not pids:
         print('Axure not running'); return 2
     ax = []
